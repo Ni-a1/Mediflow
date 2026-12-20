@@ -2,7 +2,7 @@
 
 **Turning conventional IV setups into smart, remotely monitorable systems.**
 
-MediFlow is an IoT-based IV fluid monitoring prototype designed to reduce the need for continuous manual supervision of conventional gravity-fed IV setups. The system uses an ultrasonic sensor to monitor fluid levels in an IV container and transmits the readings wirelessly to a cloud-connected web dashboard.
+MediFlow is an IoT-based IV fluid monitoring prototype designed to reduce the need for continuous manual supervision of conventional gravity-fed IV setups. The system uses a **load cell** to monitor the weight of an IV container and estimate the remaining fluid volume. The readings are transmitted wirelessly to a cloud-connected web dashboard.
 
 By combining embedded hardware, wireless communication, cloud integration and a web-based interface, MediFlow explores a low-cost approach to continuous IV fluid-level monitoring.
 
@@ -12,14 +12,14 @@ In conventional IV setups, healthcare staff must periodically inspect fluid cont
 
 MediFlow aims to address this challenge through an integrated monitoring system consisting of:
 
-- An embedded hardware unit for measuring IV fluid levels.
+- An embedded hardware unit for measuring IV fluid weight.
 - Wireless communication for transmitting sensor readings.
 - A cloud backend for handling incoming data.
 - A centralized web dashboard for monitoring fluid-level information.
 
 ## Key Features
 
-- **Continuous Fluid-Level Monitoring:** Uses ultrasonic distance measurements to estimate the remaining fluid level in an IV container.
+- **Continuous Fluid Monitoring:** Uses load cell measurements to estimate the remaining fluid volume in an IV container.
 - **Embedded Data Processing:** Processes sensor readings using a NodeMCU ESP8266 microcontroller.
 - **Wireless Communication:** Transmits monitoring data over Wi-Fi.
 - **Cloud Integration:** Uses Supabase for backend data handling.
@@ -32,21 +32,20 @@ MediFlow aims to address this challenge through an integrated monitoring system 
        IV Fluid Container
                |
                v
-      Ultrasonic Sensor
-            HC-SR04
+           Load Cell
                |
                v
        NodeMCU ESP8266
         Sensor Processing
                |
                v
-          Wi-Fi
+             Wi-Fi
                |
                v
-       Supabase Backend
+        Supabase Backend
                |
                v
-       Web Dashboard
+         Web Dashboard
                |
                v
       Fluid-Level Monitoring
@@ -57,7 +56,7 @@ MediFlow aims to address this challenge through an integrated monitoring system 
 | Category | Technologies |
 |---|---|
 | Microcontroller | NodeMCU ESP8266 |
-| Sensor | HC-SR04 Ultrasonic Sensor |
+| Sensor | Load Cell |
 | Firmware | Arduino IDE, Embedded C++ |
 | Communication | Wi-Fi, HTTPS |
 | Backend | Supabase |
@@ -69,26 +68,30 @@ MediFlow aims to address this challenge through an integrated monitoring system 
 ## Hardware Components
 
 - NodeMCU ESP8266 development board
-- HC-SR04 ultrasonic distance sensor
+- Load cell
+- HX711 load cell amplifier and ADC module
 - IV fluid container
 - Connecting wires and supporting hardware
 
 ### Sensor Connections
 
-| HC-SR04 Pin | NodeMCU ESP8266 Pin |
-|---|---|
-| TRIG | D7 |
-| ECHO | D8 |
+The load cell is connected to the NodeMCU ESP8266 through an HX711 amplifier module.
 
-**Hardware note:** The HC-SR04 ECHO pin typically outputs 5 V, while ESP8266 GPIO pins are not 5 V tolerant. Use an appropriate voltage divider or logic-level shifter.
+| HX711 Pin | NodeMCU ESP8266 Pin |
+|---|---|
+| DT (Data) | D7 |
+| SCK (Clock) | D8 |
+| VCC | 3.3V |
+| GND | GND |
 
 ## Working Principle
 
-1. The ultrasonic sensor measures the distance between itself and the fluid surface inside the IV container.
-2. The NodeMCU ESP8266 receives and processes the sensor readings.
-3. The measured distance is used to estimate the remaining fluid level.
-4. The ESP8266 establishes a Wi-Fi connection and transmits the readings to the configured Supabase endpoint.
-5. The web dashboard retrieves the available monitoring data and presents it through a centralized interface.
+1. The load cell measures the weight of the IV fluid container.
+2. The HX711 module amplifies and converts the load cell's analog signal into digital readings.
+3. The NodeMCU ESP8266 receives and processes the sensor readings.
+4. The measured weight is used to estimate the remaining fluid volume.
+5. The ESP8266 establishes a Wi-Fi connection and transmits the readings to the configured Supabase endpoint.
+6. The web dashboard retrieves the available monitoring data and presents it through a centralized interface.
 
 ## Repository Structure
 
@@ -145,10 +148,11 @@ Open the local URL displayed in the terminal to access the dashboard.
 
 ### 3. Set Up the Hardware
 
-- Connect the HC-SR04 ultrasonic sensor to the NodeMCU ESP8266.
+- Connect the load cell to the HX711 amplifier module.
+- Connect the HX711 module to the NodeMCU ESP8266.
 - Connect the board to your computer using USB.
 - Open `arduino/mediflow.ino` in Arduino IDE.
-- Install the ESP8266 board package and required libraries.
+- Install the ESP8266 board package and required libraries, including the HX711 library.
 
 ### 4. Configure the Firmware
 
@@ -182,7 +186,7 @@ Explore the web dashboard:
 
 Potential directions for further development include:
 
-- Improved sensor calibration and fluid-level estimation accuracy.
+- Improved sensor calibration and weight-to-volume estimation accuracy.
 - Historical monitoring and data visualization.
 - Multi-device and multi-patient monitoring.
 - Configurable alert thresholds and notification mechanisms.
@@ -194,4 +198,3 @@ Potential directions for further development include:
 **Role:** Team Lead  
 **Institution:** National Institute of Technology, Kurukshetra  
 **Year:** 2026
-
