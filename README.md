@@ -172,7 +172,7 @@ Select the appropriate ESP8266 board and COM port in Arduino IDE, compile the fi
 Additional project documentation:
 
 - [Technical Project Report](docs/MediFlow_Project_Report.pdf)
-- [Lean Canvas Model](docs/MediFlow_Lean_Canvas.pdf)
+- [Lean Canvas Model](docs/MEDIFLOW_LEAN_CANVAS_GENERAL.pdf)
 
 The project report documents the engineering work and system implementation, while the Lean Canvas presents the problem, proposed solution, value proposition and business model.
 
